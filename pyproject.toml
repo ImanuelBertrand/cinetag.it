@@ -19,7 +19,7 @@ dependencies = [
   "flask-mail==0.10.0",
   "flask-migrate==4.1.0",
   "flask-sqlalchemy==3.1.1",
-  "redis==8.1.0",
+  "redis==8.2.0",
   "gunicorn==27.0.1",
   "icalendar==7.3.2",
   "libsass==0.23.0",
