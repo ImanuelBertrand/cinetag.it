@@ -18,6 +18,11 @@
       "pinDigests": true
     },
     {
+      "description": "Hold Postgres on 18: a major bump needs a pg_upgrade of the existing data directory, which the deployment does not do yet. Minor and digest updates of 18 still come through.",
+      "matchPackageNames": ["postgres"],
+      "allowedVersions": "<19"
+    },
+    {
       "description": "Keep the pyproject and pre-commit copies of ruff in lockstep",
       "matchPackageNames": ["ruff", "astral-sh/ruff-pre-commit"],
       "groupName": "ruff"
