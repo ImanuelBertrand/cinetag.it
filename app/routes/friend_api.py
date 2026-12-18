@@ -119,29 +119,29 @@ def get_friend_requests():
         ).all()
 
         requests = []
-        for request in received_requests:
-            requester = db.session.get(User, request.requester_id)
+        for req in received_requests:
+            requester = db.session.get(User, req.requester_id)
             if requester:
                 requests.append(
                     {
-                        "id": request.id,
+                        "id": req.id,
                         "type": "received",
                         "user_id": requester.id,
                         "display_name": requester.display_name or "User",
-                        "created_at": request.created_at.isoformat(),
+                        "created_at": req.created_at.isoformat(),
                     }
                 )
 
-        for request in sent_requests:
-            recipient = db.session.get(User, request.recipient_id)
+        for req in sent_requests:
+            recipient = db.session.get(User, req.recipient_id)
             if recipient:
                 requests.append(
                     {
-                        "id": request.id,
+                        "id": req.id,
                         "type": "sent",
                         "user_id": recipient.id,
                         "display_name": recipient.display_name or "User",
-                        "created_at": request.created_at.isoformat(),
+                        "created_at": req.created_at.isoformat(),
                     }
                 )
 
