@@ -28,7 +28,6 @@ services:
       context: .
       dockerfile: docker/Dockerfile
       target: nginx
-      network: host
     volumes:
       - ./app/static:/usr/share/nginx/html/static:ro
     networks:
@@ -48,7 +47,6 @@ services:
       context: .
       dockerfile: docker/Dockerfile
       target: development
-      network: host
     volumes:
       - .:/app
       - ./docker/.claude.json:/home/appuser/.claude.json
